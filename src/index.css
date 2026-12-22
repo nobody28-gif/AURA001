@@ -8,4 +8,6 @@ html, body, #root {
   margin: 0;
   padding: 0;
   overflow: hidden;
+  background-color: #07080c !important;
+  color: #f4f4f5;
 }

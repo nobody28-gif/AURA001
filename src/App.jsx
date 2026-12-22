@@ -603,7 +603,9 @@ function ElevatorBuilding({ onOpenCategory, onDirectEnquire, currency, isMobile 
         />
       ))}
 
-      <ContactShadows position={[0, -0.1, 0]} opacity={0.94} scale={32} blur={2.2} far={10} resolution={512} color="#000000" />
+      {!isMobile && (
+        <ContactShadows position={[0, -0.1, 0]} opacity={0.94} scale={32} blur={2.2} far={10} resolution={512} color="#000000" />
+      )}
     </group>
   );
 }
@@ -1420,10 +1422,10 @@ export default function App() {
           </div>
         }>
           <Canvas 
-            shadows
-            dpr={[1, 1.25]} 
+            shadows={!isMobile}
+            dpr={isMobile ? [1, 1] : [1, 1.25]} 
             camera={{ position: [0, 0, 35], fov: 22, near: 0.1, far: 250 }}
-            gl={{ alpha: true, antialias: true, powerPreference: "high-performance" }}
+            gl={{ alpha: true, antialias: !isMobile, powerPreference: "high-performance" }}
           >
             <ResponsiveCameraDirector isMobile={isMobile} isTablet={isTablet} />
 
@@ -1436,7 +1438,7 @@ export default function App() {
               position={[-40, 50, -80]} 
               intensity={3.4} 
               color="#f4f4f5"
-              castShadow 
+              castShadow={!isMobile}
               shadow-mapSize={[1024, 1024]} 
               shadow-bias={-0.0001}
             />
@@ -1444,11 +1446,11 @@ export default function App() {
             
             <BakeShadows />
             
-            <AnimeCelestialStarfield count={850} />
+            <AnimeCelestialStarfield count={isMobile ? 350 : 850} />
 
             <PaleCelestialMoon />
-            {/* 850 Slow, Glowing Cherry Blossom Petals Passing Primarily Behind the Pagoda */}
-            <RedCherryBlossom count={850} />
+            {/* Slow, Glowing Cherry Blossom Petals Passing Primarily Behind the Pagoda */}
+            <RedCherryBlossom count={isMobile ? 350 : 850} />
 
             <ScrollControls pages={8} damping={0.25} snap>
               <SceneController 
@@ -1460,10 +1462,12 @@ export default function App() {
               />
             </ScrollControls>
 
-            <EffectComposer disableNormalPass multisampling={0}>
-              <Bloom luminanceThreshold={0.72} intensity={1.3} mipmapBlur />
-              <Vignette eskil={false} offset={0.14} darkness={0.85} />
-            </EffectComposer>
+            {!isMobile && (
+              <EffectComposer disableNormalPass multisampling={0}>
+                <Bloom luminanceThreshold={0.72} intensity={1.3} mipmapBlur />
+                <Vignette eskil={false} offset={0.14} darkness={0.85} />
+              </EffectComposer>
+            )}
           </Canvas>
         </Suspense>
       </div>
