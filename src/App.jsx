@@ -200,19 +200,19 @@ function useZenAudio() {
 // -------------------------------------------------------------
 // 4. 3D MODELS & PAGODA WITH RED & YELLOW INTERNAL LIGHTS
 // -------------------------------------------------------------
-function PagodaModel() {
+function PagodaModel({ isMobile }) {
   const { scene } = useGLTF('/scene.gltf'); 
 
   useMemo(() => {
     if (scene) {
       scene.traverse((child) => {
         if (child.isMesh) {
-          child.castShadow = true;
-          child.receiveShadow = true;
+          child.castShadow = !isMobile;
+          child.receiveShadow = !isMobile;
         }
       });
     }
-  }, [scene]);
+  }, [scene, isMobile]);
 
   if (!scene) return null;
 
@@ -223,25 +223,41 @@ function PagodaModel() {
       {/* --- DYNATIC RED & WARM YELLOW INTERNAL LIGHTING SYSTEM --- */}
       {/* Tier 1: Warm Golden Yellow Core + Red Eaves */}
       <pointLight position={[0, 3.2, 0]} intensity={18} color="#ffbe1a" distance={15} decay={2} />
-      <pointLight position={[2.8, 3.5, 2.8]} intensity={12} color="#ff1744" distance={11} decay={2} />
-      <pointLight position={[-2.8, 3.5, -2.8]} intensity={12} color="#ff1744" distance={11} decay={2} />
+      {!isMobile && (
+        <>
+          <pointLight position={[2.8, 3.5, 2.8]} intensity={12} color="#ff1744" distance={11} decay={2} />
+          <pointLight position={[-2.8, 3.5, -2.8]} intensity={12} color="#ff1744" distance={11} decay={2} />
+        </>
+      )}
 
       {/* Tier 2: Rich Crimson Red Core + Golden Amber Accents */}
       <pointLight position={[0, 8.5, 0]} intensity={20} color="#ff1e38" distance={16} decay={2} />
-      <pointLight position={[-2.4, 8.8, 2.4]} intensity={14} color="#ffb703" distance={12} decay={2} />
-      <pointLight position={[2.4, 8.8, -2.4]} intensity={14} color="#ffb703" distance={12} decay={2} />
+      {!isMobile && (
+        <>
+          <pointLight position={[-2.4, 8.8, 2.4]} intensity={14} color="#ffb703" distance={12} decay={2} />
+          <pointLight position={[2.4, 8.8, -2.4]} intensity={14} color="#ffb703" distance={12} decay={2} />
+        </>
+      )}
 
       {/* Tier 3: Warm Lantern Golden Amber */}
       <pointLight position={[0, 14.2, 0]} intensity={22} color="#ffba08" distance={17} decay={2} />
-      <pointLight position={[2.2, 14.5, 2.2]} intensity={14} color="#ff1e38" distance={11} decay={2} />
+      {!isMobile && (
+        <pointLight position={[2.2, 14.5, 2.2]} intensity={14} color="#ff1e38" distance={11} decay={2} />
+      )}
 
       {/* Tier 4: Crimson Red Chamber Glow */}
-      <pointLight position={[0, 19.8, 0]} intensity={20} color="#ff1744" distance={16} decay={2} />
-      <pointLight position={[-2.0, 20.1, -2.0]} intensity={14} color="#ffd166" distance={11} decay={2} />
+      {!isMobile && (
+        <>
+          <pointLight position={[0, 19.8, 0]} intensity={20} color="#ff1744" distance={16} decay={2} />
+          <pointLight position={[-2.0, 20.1, -2.0]} intensity={14} color="#ffd166" distance={11} decay={2} />
+        </>
+      )}
 
       {/* Tier 5 & Spire: Golden Crown Radiance & Red Peak Sparkle */}
       <pointLight position={[0, 25.5, 0]} intensity={24} color="#ffb703" distance={18} decay={2} />
-      <pointLight position={[0, 29.0, 0]} intensity={16} color="#ff1744" distance={14} decay={2} />
+      {!isMobile && (
+        <pointLight position={[0, 29.0, 0]} intensity={16} color="#ff1744" distance={14} decay={2} />
+      )}
     </group>
   );
 }
@@ -589,7 +605,7 @@ function ElevatorBuilding({ onOpenCategory, onDirectEnquire, currency, isMobile 
 
   return (
     <group ref={groupRef}>
-      <PagodaModel />
+      <PagodaModel isMobile={isMobile} />
       <MountainBase position={[0, -15, 0]} scale={[5, 8, 5]} />
       
       {ESTATE_DATA.map((tier) => (
